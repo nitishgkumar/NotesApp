@@ -1,0 +1,28 @@
+<resources>
+    <string name="settings_title">Settings</string>
+    <string name="settings_back">Back</string>
+    <string name="settings_section_account">Account</string>
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_section_security">Security</string>
+    <string name="settings_section_sync">Sync</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_app_lock">App lock</string>
+    <string name="settings_app_lock_summary">Ask for fingerprint or device PIN when opening the app</string>
+    <string name="settings_encryption">Encrypted storage</string>
+    <string name="settings_encryption_summary">Notes are stored with AES-256 (SQLCipher), keys in Android Keystore</string>
+    <string name="settings_sync_now">Sync now</string>
+    <string name="settings_last_synced">Last synced %1$s</string>
+    <string name="settings_never_synced">Not synced yet</string>
+    <string name="settings_sync_done">Sync complete</string>
+    <string name="settings_sync_failed">Sync failed. It will retry automatically.</string>
+    <string name="settings_version">Version</string>
+    <string name="settings_environment">Environment</string>
+    <string name="settings_logout">Sign out</string>
+    <string name="settings_logout_title">Sign out?</string>
+    <string name="settings_logout_message">Notes on this device will be removed. Synced notes stay safe on the server.</string>
+    <string name="settings_cancel">Cancel</string>
+</resources>

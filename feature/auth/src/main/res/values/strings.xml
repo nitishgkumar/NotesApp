@@ -1,0 +1,17 @@
+<resources>
+    <string name="auth_title">NotesApp</string>
+    <string name="auth_subtitle">Your notes, encrypted and in sync.</string>
+    <string name="auth_email">Email</string>
+    <string name="auth_password">Password</string>
+    <string name="auth_show_password">Show password</string>
+    <string name="auth_hide_password">Hide password</string>
+    <string name="auth_sign_in">Sign in</string>
+    <string name="auth_demo_title">Demo account</string>
+    <string name="auth_demo_body">demo@notesapp.dev · Demo@123</string>
+    <string name="auth_use_demo">Use demo account</string>
+    <string name="auth_error_email">Enter a valid email address.</string>
+    <string name="auth_error_password">Password must be at least %1$d characters.</string>
+    <string name="auth_error_credentials">Email or password is incorrect.</string>
+    <string name="auth_error_network">No connection. Check your network and try again.</string>
+    <string name="auth_error_generic">Sign-in failed. Please try again.</string>
+</resources>
