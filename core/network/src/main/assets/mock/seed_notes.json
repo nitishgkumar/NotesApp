@@ -1,0 +1,82 @@
+[
+  {
+    "id": "seed-001",
+    "title": "Welcome to NotesApp 👋",
+    "content": "This demo runs fully offline against a mock backend.\n\n• Long-press a card to pin or delete\n• Pull down to sync\n• Notes are stored in an encrypted database",
+    "color": "Purple",
+    "tags": ["getting-started"],
+    "isPinned": true,
+    "createdAt": 4320,
+    "updatedAt": 5
+  },
+  {
+    "id": "seed-002",
+    "title": "Sprint 24 – Android tasks",
+    "content": "1. Migrate settings screen to Compose\n2. Add baseline profiles\n3. Fix crash on rotation in editor\n4. Review PR for offline sync",
+    "color": "Blue",
+    "tags": ["work", "sprint"],
+    "isPinned": true,
+    "createdAt": 2880,
+    "updatedAt": 45
+  },
+  {
+    "id": "seed-003",
+    "title": "Interview prep",
+    "content": "Clean architecture layers, Hilt scopes, Flow vs LiveData, coroutine cancellation, Room migrations, R8 rules.",
+    "color": "Yellow",
+    "tags": ["learning"],
+    "isPinned": false,
+    "createdAt": 1440,
+    "updatedAt": 120
+  },
+  {
+    "id": "seed-004",
+    "title": "Groceries",
+    "content": "Milk, eggs, spinach, basmati rice, paneer, coffee beans",
+    "color": "Green",
+    "tags": ["personal"],
+    "isPinned": false,
+    "createdAt": 600,
+    "updatedAt": 180
+  },
+  {
+    "id": "seed-005",
+    "title": "Release checklist",
+    "content": "☐ Bump versionCode\n☐ Run lint + detekt\n☐ Smoke test mock & prod flavors\n☐ Upload to internal track\n☐ Update changelog",
+    "color": "Pink",
+    "tags": ["work", "release"],
+    "isPinned": false,
+    "createdAt": 2000,
+    "updatedAt": 300
+  },
+  {
+    "id": "seed-006",
+    "title": "Book list",
+    "content": "Clean Architecture – Robert C. Martin\nDesigning Data-Intensive Applications – Martin Kleppmann\nKotlin Coroutines: Deep Dive",
+    "color": "Default",
+    "tags": ["learning", "personal"],
+    "isPinned": false,
+    "createdAt": 10080,
+    "updatedAt": 1500
+  },
+  {
+    "id": "seed-007",
+    "title": "Weekend trip",
+    "content": "Leave Friday 6 PM. Book homestay near the lake, carry power bank and trekking shoes.",
+    "color": "Yellow",
+    "tags": ["personal", "travel"],
+    "isPinned": false,
+    "createdAt": 8000,
+    "updatedAt": 2600
+  },
+  {
+    "id": "seed-008",
+    "title": "Architecture decision: offline-first",
+    "content": "Room is the single source of truth. UI observes Flows from the DB. Writes are marked pending and pushed by WorkManager with exponential backoff. Conflicts: last-write-wins on updatedAt.",
+    "color": "Blue",
+    "tags": ["work", "architecture"],
+    "isPinned": false,
+    "createdAt": 5000,
+    "updatedAt": 3900
+  }
+]

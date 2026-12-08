@@ -1,8 +1,11 @@
 <resources>
     <string name="app_name">NotesApp</string>
-    <string name="desc">Add description for your note ..</string>
-    <string name="tag">Image Url</string>
-    <string name="save_note">Save Note</string>
-    <string name="title">Title</string>
-    <string name="color">Color</string>
+    <string name="lock_title">NotesApp is locked</string>
+    <string name="lock_message">Unlock with your fingerprint or device PIN.</string>
+    <string name="lock_unlock">Unlock</string>
+    <string name="lock_prompt_title">Unlock NotesApp</string>
+    <string name="lock_prompt_subtitle">Confirm it\'s you</string>
+    <string name="lock_unavailable">No fingerprint or screen lock is set up on this device, so app lock is skipped.</string>
+    <string name="environment_mock">Mock backend (offline demo)</string>
+    <string name="environment_prod">Production</string>
 </resources>

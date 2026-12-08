@@ -1,0 +1,20 @@
+<resources>
+    <string name="editor_back">Back</string>
+    <string name="editor_pin">Pin note</string>
+    <string name="editor_unpin">Unpin note</string>
+    <string name="editor_delete">Delete note</string>
+    <string name="editor_save">Save</string>
+    <string name="editor_title_hint">Title</string>
+    <string name="editor_content_hint">Start writing…</string>
+    <string name="editor_tag_hint">Add tag</string>
+    <string name="editor_add_tag">Add tag</string>
+    <string name="editor_remove_tag">Remove tag %1$s</string>
+    <string name="editor_color">Colour %1$s</string>
+    <string name="editor_error_empty">Write a title or some text first.</string>
+    <string name="editor_error_title_long">Title is too long (max %1$d characters).</string>
+    <string name="editor_error_generic">Couldn\'t save the note. Please try again.</string>
+    <string name="editor_delete_title">Delete this note?</string>
+    <string name="editor_delete_message">It will be removed from all your devices after the next sync.</string>
+    <string name="editor_delete_confirm">Delete</string>
+    <string name="editor_cancel">Cancel</string>
+</resources>
