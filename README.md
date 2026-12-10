@@ -6,6 +6,18 @@ An offline-first, secure notes app for Android. It is built as an enterprise-sty
 
 ---
 
+## Screenshots
+
+| Sign in | Notes | Editor |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/login.png" width="240" alt="Sign-in screen with demo account card"> | <img src="docs/screenshots/notes.png" width="240" alt="Notes grid with pinned and other sections"> | <img src="docs/screenshots/editor.png" width="240" alt="Editing a note with tags and colour picker"> |
+
+| Dark mode | Settings | Sign out |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/notes-dark.png" width="240" alt="Notes grid in dark theme"> | <img src="docs/screenshots/settings.png" width="240" alt="Settings screen"> | <img src="docs/screenshots/sign-out.png" width="240" alt="Sign-out confirmation dialog"> |
+
+---
+
 ## Features
 
 | Area | What it does |
