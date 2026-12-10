@@ -18,4 +18,12 @@ dependencies {
     implementation(libs.timber)
 
     testImplementation(projects.core.testing)
+
+    // Instrumented integration tests: real Room + DataStore on a device, fake network.
+    androidTestImplementation(projects.core.security)
+    androidTestImplementation(libs.androidx.room.runtime)
+    androidTestImplementation(libs.androidx.datastore.preferences)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.ext.junit)
+    androidTestImplementation(libs.kotlinx.coroutines.test)
 }

@@ -21,7 +21,7 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.sync.Mutex
+import com.app.notesapp.core.data.sync.SyncLock
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.Clock
@@ -43,13 +43,14 @@ internal class OfflineFirstNotesRepository @Inject constructor(
     private val preferences: UserPreferencesDataSource,
     private val sessionStore: SessionStore,
     private val syncScheduler: SyncScheduler,
+    private val syncLock: SyncLock,
     @Dispatcher(NotesDispatchers.IO) private val ioDispatcher: CoroutineDispatcher,
 ) : NotesRepository {
 
-    private val syncMutex = Mutex()
-
     override fun observeNotes(): Flow<List<Note>> =
         noteDao.observeVisible().map { list -> list.map { it.asExternalModel() } }
+
+    override fun observePendingSyncCount(): Flow<Int> = noteDao.observePendingSyncCount()
 
     override fun observeNote(id: String): Flow<Note?> =
         noteDao.observeById(id).map { it?.asExternalModel() }
@@ -67,8 +68,9 @@ internal class OfflineFirstNotesRepository @Inject constructor(
     }
 
     override suspend fun sync(): AppResult<Unit> = withContext(ioDispatcher) {
-        // One sync at a time: WorkManager and pull-to-refresh may overlap.
-        syncMutex.withLock {
+        // One sync at a time (WorkManager and pull-to-refresh may overlap), and never
+        // while sign-in or sign-out is clearing local data.
+        syncLock.mutex.withLock {
             val pushResult = pushPendingChanges()
             if (pushResult.isUnauthorized()) return@withLock onSessionExpired()
 
@@ -95,8 +97,16 @@ internal class OfflineFirstNotesRepository @Inject constructor(
     private suspend fun pushUpsert(entity: NoteEntity): AppResult<Unit> =
         when (val result = network.upsert(entity.asNetworkModel())) {
             is AppResult.Success -> {
-                // Only marks Synced if the note wasn't edited again during the upload.
-                noteDao.markSynced(entity.id, entity.updatedAt)
+                val serverCopy = result.data
+                if (serverCopy.updatedAt > entity.updatedAt) {
+                    // Last-write-wins on the server rejected our older edit and returned
+                    // the newer copy. Keep that, or this device would hold the stale text
+                    // forever (the delta pull has already moved past it).
+                    noteDao.replaceIfUnchanged(serverCopy.asEntity(), uploadedUpdatedAt = entity.updatedAt)
+                } else {
+                    // Only marks Synced if the note wasn't edited again during the upload.
+                    noteDao.markSynced(entity.id, entity.updatedAt)
+                }
                 AppResult.Success(Unit)
             }
             is AppResult.Failure -> result
@@ -126,9 +136,14 @@ internal class OfflineFirstNotesRepository @Inject constructor(
         }
     }
 
-    /** Refresh token was rejected: clearing the session sends the user back to login. */
+    /**
+     * Refresh token was rejected: clearing the session sends the user back to login.
+     * Local notes are kept (they may hold unsynced edits) and tagged with their owner, so
+     * signing in as a different account wipes them instead of mixing the two.
+     */
     private suspend fun onSessionExpired(): AppResult<Unit> {
         Timber.w("Session expired during sync")
+        sessionStore.current()?.let { preferences.setOwnerUserId(it.userId) }
         sessionStore.clear()
         return AppResult.Failure(AppError.Unauthorized)
     }

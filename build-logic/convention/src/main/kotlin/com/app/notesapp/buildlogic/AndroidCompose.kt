@@ -20,6 +20,7 @@ internal fun Project.configureAndroidCompose(
         val bom = libs.lib("androidx-compose-bom")
         add("implementation", platform(bom))
         add("androidTestImplementation", platform(bom))
+        add("androidTestImplementation", libs.lib("androidx-test-espresso-core"))
         add("implementation", libs.lib("androidx-compose-ui-tooling-preview"))
         add("debugImplementation", libs.lib("androidx-compose-ui-tooling"))
     }

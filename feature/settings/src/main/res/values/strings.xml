@@ -24,5 +24,10 @@
     <string name="settings_logout">Sign out</string>
     <string name="settings_logout_title">Sign out?</string>
     <string name="settings_logout_message">Notes on this device will be removed. Synced notes stay safe on the server.</string>
+    <string name="settings_logout_anyway">Sign out anyway</string>
+    <plurals name="settings_logout_unsynced_message">
+        <item quantity="one">%1$d change hasn\'t synced yet and will be lost if you sign out now. Connect to the internet and sync first to keep it.</item>
+        <item quantity="other">%1$d changes haven\'t synced yet and will be lost if you sign out now. Connect to the internet and sync first to keep them.</item>
+    </plurals>
     <string name="settings_cancel">Cancel</string>
 </resources>

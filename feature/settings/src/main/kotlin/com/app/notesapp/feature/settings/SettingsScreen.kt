@@ -50,6 +50,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -82,7 +84,9 @@ internal fun SettingsScreenRoute(
         onThemeChange = viewModel::onThemeChange,
         onAppLockChange = viewModel::onAppLockChange,
         onSyncNow = viewModel::onSyncNow,
-        onLogout = viewModel::onLogout,
+        onLogoutClick = viewModel::onLogoutClick,
+        onLogoutConfirm = viewModel::onLogoutConfirm,
+        onLogoutDismiss = viewModel::onLogoutDismiss,
     )
 }
 
@@ -96,9 +100,10 @@ internal fun SettingsScreen(
     onThemeChange: (ThemeMode) -> Unit,
     onAppLockChange: (Boolean) -> Unit,
     onSyncNow: () -> Unit,
-    onLogout: () -> Unit,
+    onLogoutClick: () -> Unit,
+    onLogoutConfirm: () -> Unit,
+    onLogoutDismiss: () -> Unit,
 ) {
-    var confirmLogout by rememberSaveable { mutableStateOf(false) }
     val transparentItem = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface)
 
     Scaffold(
@@ -203,24 +208,37 @@ internal fun SettingsScreen(
                     Icon(Icons.AutoMirrored.Outlined.Logout, null, tint = MaterialTheme.colorScheme.error)
                 },
                 colors = transparentItem,
-                modifier = Modifier.clickableIf(true) { confirmLogout = true },
+                modifier = Modifier.clickableIf(!state.isSyncing) { onLogoutClick() },
             )
         }
     }
 
-    if (confirmLogout) {
+    if (state.showLogoutConfirm) {
+        val unsynced = state.pendingSyncCount
         AlertDialog(
-            onDismissRequest = { confirmLogout = false },
+            onDismissRequest = onLogoutDismiss,
             title = { Text(stringResource(R.string.settings_logout_title)) },
-            text = { Text(stringResource(R.string.settings_logout_message)) },
+            text = {
+                Text(
+                    if (unsynced > 0) {
+                        pluralStringResource(R.plurals.settings_logout_unsynced_message, unsynced, unsynced)
+                    } else {
+                        stringResource(R.string.settings_logout_message)
+                    },
+                )
+            },
             confirmButton = {
-                TextButton(onClick = {
-                    confirmLogout = false
-                    onLogout()
-                }) { Text(stringResource(R.string.settings_logout)) }
+                TextButton(onClick = onLogoutConfirm) {
+                    Text(
+                        stringResource(
+                            if (unsynced > 0) R.string.settings_logout_anyway else R.string.settings_logout,
+                        ),
+                        color = if (unsynced > 0) MaterialTheme.colorScheme.error else Color.Unspecified,
+                    )
+                }
             },
             dismissButton = {
-                TextButton(onClick = { confirmLogout = false }) { Text(stringResource(R.string.settings_cancel)) }
+                TextButton(onClick = onLogoutDismiss) { Text(stringResource(R.string.settings_cancel)) }
             },
         )
     }
@@ -273,7 +291,7 @@ private fun SettingsScreenPreview() {
             state = SettingsUiState(user = User("1", "Demo User", "demo@notesapp.dev")),
             appInfo = AppInfo("2.0.0-mock", "Mock backend"),
             snackbarHostState = SnackbarHostState(),
-            onBack = {}, onThemeChange = {}, onAppLockChange = {}, onSyncNow = {}, onLogout = {},
+            onBack = {}, onThemeChange = {}, onAppLockChange = {}, onSyncNow = {}, onLogoutClick = {}, onLogoutConfirm = {}, onLogoutDismiss = {},
         )
     }
 }

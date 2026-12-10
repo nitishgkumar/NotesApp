@@ -46,7 +46,9 @@ mockk = "1.13.13"
 turbine = "1.2.0"
 androidxTestCore = "1.6.1"
 androidxTestExt = "1.2.1"
-androidxTestRunner = "1.6.2"
+androidxTestRunner = "1.7.0"
+# Espresso 3.7.0+ and runner 1.7.0+ are needed on new Android versions (older ones call the removed InputManager.getInstance()).
+androidxTestEspresso = "3.7.0"
 robolectric = "4.14.1"
 
 # Static analysis
@@ -116,6 +118,7 @@ turbine = { group = "app.cash.turbine", name = "turbine", version.ref = "turbine
 androidx-test-core = { group = "androidx.test", name = "core", version.ref = "androidxTestCore" }
 androidx-test-ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidxTestExt" }
 androidx-test-runner = { group = "androidx.test", name = "runner", version.ref = "androidxTestRunner" }
+androidx-test-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "androidxTestEspresso" }
 robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
 
 # Build-logic (convention plugins compile against these)

@@ -11,6 +11,9 @@ import kotlinx.coroutines.flow.Flow
 interface NotesRepository {
     fun observeNotes(): Flow<List<Note>>
     fun observeNote(id: String): Flow<Note?>
+
+    /** Local changes (edits and deletes) the server hasn't confirmed yet. */
+    fun observePendingSyncCount(): Flow<Int>
     suspend fun upsert(note: Note): AppResult<Unit>
     suspend fun delete(id: String): AppResult<Unit>
     suspend fun restore(id: String): AppResult<Unit>

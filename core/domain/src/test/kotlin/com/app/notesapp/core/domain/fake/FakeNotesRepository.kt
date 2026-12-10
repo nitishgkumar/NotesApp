@@ -3,6 +3,7 @@ package com.app.notesapp.core.domain.fake
 import com.app.notesapp.core.common.AppResult
 import com.app.notesapp.core.domain.repository.NotesRepository
 import com.app.notesapp.core.model.Note
+import com.app.notesapp.core.model.SyncStatus
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
@@ -14,6 +15,8 @@ class FakeNotesRepository(initial: List<Note> = emptyList()) : NotesRepository {
 
     override fun observeNotes(): Flow<List<Note>> = notes.map { it.values.toList() }
     override fun observeNote(id: String): Flow<Note?> = notes.map { it[id] }
+    override fun observePendingSyncCount(): Flow<Int> =
+        notes.map { all -> all.values.count { it.syncStatus != SyncStatus.Synced } }
 
     override suspend fun upsert(note: Note): AppResult<Unit> {
         notes.value = notes.value + (note.id to note)

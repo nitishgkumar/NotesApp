@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import com.app.notesapp.core.model.ThemeMode
 import com.app.notesapp.core.model.UserPreferences
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.datetime.Instant
 import javax.inject.Inject
@@ -41,10 +42,24 @@ class UserPreferencesDataSource @Inject constructor(
 
     /** Called on sign-out: the next user starts with a full sync. Theme and lock stay. */
     suspend fun resetSyncState() {
-        dataStore.edit { it.remove(LAST_SYNCED_AT) }
+        dataStore.edit {
+            it.remove(LAST_SYNCED_AT)
+            it.remove(OWNER_USER_ID)
+        }
+    }
+
+    /**
+     * The user the local notes belong to. Kept after an expired session (unlike the
+     * session itself), so the next sign-in can tell whether it is the same account.
+     */
+    suspend fun ownerUserId(): String? = dataStore.data.first()[OWNER_USER_ID]
+
+    suspend fun setOwnerUserId(userId: String) {
+        dataStore.edit { it[OWNER_USER_ID] = userId }
     }
 
     private companion object {
+        val OWNER_USER_ID = stringPreferencesKey("owner_user_id")
         val THEME_MODE = stringPreferencesKey("theme_mode")
         val APP_LOCK = booleanPreferencesKey("app_lock_enabled")
         val LAST_SYNCED_AT = longPreferencesKey("last_synced_at")

@@ -22,6 +22,9 @@ interface NoteDao {
     @Query("SELECT * FROM notes WHERE sync_status != 'Synced'")
     suspend fun getPendingSync(): List<NoteEntity>
 
+    @Query("SELECT COUNT(*) FROM notes WHERE sync_status != 'Synced'")
+    fun observePendingSyncCount(): Flow<Int>
+
     @Upsert
     suspend fun upsert(note: NoteEntity)
 
@@ -45,6 +48,16 @@ interface NoteDao {
 
     @Query("DELETE FROM notes")
     suspend fun clear()
+
+    /**
+     * The server kept a newer copy than the one we uploaded. Take it, unless the note was
+     * edited again locally while the upload was in flight (that edit goes up next sync).
+     */
+    @Transaction
+    suspend fun replaceIfUnchanged(serverCopy: NoteEntity, uploadedUpdatedAt: Long) {
+        val current = getById(serverCopy.id) ?: return
+        if (current.updatedAt == uploadedUpdatedAt && !current.isDeleted) upsert(serverCopy)
+    }
 
     /**
      * Applies a server snapshot without overwriting local edits that are not uploaded yet
